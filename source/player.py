@@ -9,6 +9,15 @@ class PlayerStates(enum.Enum):
     DEAD = enum.auto()
     NORMAL = enum.auto()
 
+# class PlayerMoveStates(enum.Enum):
+#     LEFT = enum.auto()
+#     RIGHT = enum.auto()
+#     UP = enum.auto()
+#     DOWN = enum.auto()
+#     IDLE = enum.auto()
+
+PlayerMoveStates = ["UP", "DOWN", "LEFT", "RIGHT", "IDLE"]
+
 
 class Player:
     def __init__(self,position,size):
@@ -17,7 +26,8 @@ class Player:
         self.width , self.height = size
         self.collider = AxisAlignedCollider(self.position,(self.width,self.height),(self.width/2,self.height/2))
         self.moveSpeed = 500
-        self.images = Animations("assets/images/player", 6)
+        self.images = Animations("assets/images/player", 6, PlayerMoveStates)
+        self.moveState = "IDLE"
     
 
     def collideLevel(self,colliders:list[AxisAlignedCollider]):
@@ -32,14 +42,19 @@ class Player:
 
     def handleInput(self):
         movement = Vector2(0,0)
+        self.moveState ="IDLE"
         if raylib.is_key_down(raylib.KeyboardKey.KEY_W):
             movement.y -= 1
+            self.moveState = "UP"
         if raylib.is_key_down(raylib.KeyboardKey.KEY_S):
             movement.y += 1
+            self.moveState = "DOWN"
         if raylib.is_key_down(raylib.KeyboardKey.KEY_A):
             movement.x -= 1
+            self.moveState = "LEFT"
         if raylib.is_key_down(raylib.KeyboardKey.KEY_D):
             movement.x += 1
+            self.moveState = "RIGHT"
 
         self.velocity += movement.normalised() * self.moveSpeed
 
@@ -50,4 +65,4 @@ class Player:
 
     def draw(self, renderer:Renderer):
         #renderer.drawRectanglePro(self.position, (self.width,self.height),(self.width/2,self.height/2),0,(255,255,255,255))
-        renderer.drawTexturePro(self.images.getCurrentFrame(), self.position, (self.width, self.height))
+        renderer.drawTexturePro(self.images.getCurrentFrame(self.moveState), self.position, (self.width, self.height))
