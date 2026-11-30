@@ -27,8 +27,8 @@ class EnemyStates(enum.Enum):
 class Enemy:
     def __init__(self,position,size,speed):
         self.state = EnemyStates.IDLE
-        self.fleeDistance = 200
-        self.fleeStep = 400
+        self.fleeDistance = 100
+        self.fleeStep = 200
         self.targetPosition = None
         self.position = Vector2(position)
         self.velocity = Vector2(0,0)

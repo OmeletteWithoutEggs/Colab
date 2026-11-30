@@ -1,5 +1,5 @@
-import pyray as raylib
-from pyray import Color
+import raylibpy as raylib
+from raylibpy import Color
 from source.vectors import Vector2
 from source.rendering import Renderer,Texture2D
 from source.player import Player
@@ -20,14 +20,14 @@ class Program:
         self.state = GameStates.PAUSED
         self.debugMode = debugMode
 
-        self.renderer = Renderer(700,800,"Program")
+        self.renderer = Renderer(700,800,"Program",SCALE=0.5)
         self.renderer.loadFont("assets\\fonts\\firjar\\Firjar-Bold.ttf")
         self.camera = self.renderer.camera
 
         self.scene = Scene((self.renderer.width,self.renderer.height))
-        self.scene.addEnemy(Enemy((300,300),(100,100),800))
+        self.scene.addEnemy(Enemy((150,150),(32,32),200))
 
-        self.player = Player((-200,-200),(100,100))
+        self.player = Player((-200,-200),(32,32))
         self.texture = Texture2D("assets/images/test/mountain.jpg")
 
     def start(self):
@@ -65,7 +65,7 @@ class Program:
 
     def render(self):
         with self.renderer:
-            position = raylib.get_screen_to_world_2d(raylib.get_mouse_position(),self.camera)
+            position = raylib.get_screen_to_world2d(raylib.get_mouse_position(),self.camera)
 
             # self.renderer.drawTexturePro(self.texture,(position.x,position.y),self.texture.size,rotation=-90,origin=(self.texture.size/2))
             self.player.draw(self.renderer)

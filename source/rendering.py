@@ -1,5 +1,5 @@
-import pyray as raylib
-from pyray import Color
+import raylibpy as raylib
+from raylibpy import Color
 from source.vectors import Vector2
 from dataclasses import dataclass
 from contextlib import contextmanager
@@ -24,26 +24,26 @@ class Texture2D:
         return Vector2(self.width,self.height)
 
 class Renderer:
-    def __init__(self,width,height,title,SSAA_SCALE = 2):
-        self.SSAA_SCALE = SSAA_SCALE
+    def __init__(self,width,height,title,SCALE = 0.5):
+        self.SCALE = SCALE
         self.width = width
         self.height = height
         self.title = title
 
-        raylib.set_config_flags(raylib.FLAG_WINDOW_RESIZABLE|raylib.FLAG_WINDOW_HIGHDPI|raylib.FLAG_MSAA_4X_HINT)
+        raylib.set_config_flags(raylib.ConfigFlags.FLAG_WINDOW_RESIZABLE|raylib.ConfigFlags.FLAG_WINDOW_HIGHDPI|raylib.ConfigFlags.FLAG_MSAA_4X_HINT)
         raylib.init_window(self.width,self.height,b"Program")
         raylib.set_target_fps(200)
 
-        self.camera = raylib.Camera2D((self.width/2,self.height/2),raylib.Vector2(0,0),0,1)
+        self.camera = raylib.Camera2D(((self.width/2)*self.SCALE,(self.height/2)*self.SCALE),raylib.Vector2(0,0),0,1)
 
-        #self._loadTargetWindow()
+        self._loadTargetWindow()
 
     def getCamera(self):
         return self.camera
 
     def _loadTargetWindow(self):
-        self.targetWindow = raylib.load_render_texture(self.width*self.SSAA_SCALE,self.height*self.SSAA_SCALE)
-        raylib.set_texture_filter(self.targetWindow.texture, raylib.TEXTURE_FILTER_BILINEAR)
+        self.targetWindow = raylib.load_render_texture(self.width*self.SCALE,self.height*self.SCALE)
+        raylib.set_texture_filter(self.targetWindow.texture, raylib.TextureFilter.TEXTURE_FILTER_POINT)
 
         self.sourceRect = raylib.Rectangle(0,0,self.targetWindow.texture.width,-self.targetWindow.texture.height)
         self.destRect = raylib.Rectangle(0,0,self.width,self.height)
@@ -53,9 +53,9 @@ class Renderer:
             self.width = raylib.get_screen_width()
             self.height = raylib.get_screen_height()
 
-            self.camera.offset = raylib.Vector2(self.width/2,self.height/2)
+            self.camera.offset = raylib.Vector2((self.width/2)*self.SCALE,(self.height/2)*self.SCALE)
 
-            #raylib.unload_render_texture(self.targetWindow)
+            raylib.unload_render_texture(self.targetWindow)
             self._loadTargetWindow()
 
 
@@ -63,17 +63,17 @@ class Renderer:
     def beginDrawing(self):
         self._handleResize()
         raylib.begin_drawing()
-        #raylib.begin_texture_mode(self.targetWindow)
+        raylib.begin_texture_mode(self.targetWindow)
         raylib.clear_background(Color(32, 32, 32, 255))
-        raylib.begin_mode_2d(self.camera)
+        raylib.begin_mode2d(self.camera)
 
     def endDrawing(self):
-        raylib.end_mode_2d()
-        #raylib.end_texture_mode()
+        raylib.end_mode2d()
+        raylib.end_texture_mode()
 
-        #raylib.begin_drawing()
-        #raylib.clear_background(Color(0,0,0,255))
-        #raylib.draw_texture_pro(self.targetWindow.texture, self.sourceRect, self.destRect, raylib.Vector2(0,0), 0, Color(255,255,255,255))
+        raylib.begin_drawing()
+        raylib.clear_background(Color(0,0,0,255))
+        raylib.draw_texture_pro(self.targetWindow.texture, self.sourceRect, self.destRect, raylib.Vector2(0,0), 0, Color(255,255,255,255))
 
     def display(self):
         raylib.end_drawing()

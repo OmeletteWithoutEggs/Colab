@@ -2,7 +2,7 @@ from source.vectors import Vector2
 from source.collisions import AxisAlignedCollider, Solver
 from source.animations import Animations
 import enum
-import pyray as raylib
+import raylibpy as raylib
 from source.rendering import Renderer
 
 class PlayerStates(enum.Enum):
@@ -25,7 +25,7 @@ class Player:
         self.velocity = Vector2(0,0)
         self.width , self.height = size
         self.collider = AxisAlignedCollider(self.position,(self.width,self.height),(self.width/2,self.height/2))
-        self.moveSpeed = 500
+        self.moveSpeed = 300
         self.images = Animations("assets/images/player", 6, PlayerMoveStates)
         self.moveState = "IDLE"
     
