@@ -20,7 +20,7 @@ class Program:
         self.state = GameStates.PAUSED
         self.debugMode = debugMode
 
-        self.renderer = Renderer(700,800,"Program",SCALE=0.5)
+        self.renderer = Renderer(700,800,"Program",SCALE=0.25)
         self.renderer.loadFont("assets\\fonts\\firjar\\Firjar-Bold.ttf")
         self.camera = self.renderer.camera
 
@@ -66,7 +66,7 @@ class Program:
 
     def render(self):
         with self.renderer:
-            position = raylib.get_screen_to_world2d(raylib.get_mouse_position(),self.camera)
+            self.renderer.setCameraPosition(self.player.position)
 
             # self.renderer.drawTexturePro(self.texture,(position.x,position.y),self.texture.size,rotation=-90,origin=(self.texture.size/2))
             self.scene.tilemap.draw(self.renderer)

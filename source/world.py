@@ -3,6 +3,7 @@ from source.vectors import Vector2
 from source.collisions import AxisAlignedCollider
 from source.rendering import Renderer, Texture2D
 import enum
+import math
 
 
 class Scene:
@@ -41,28 +42,48 @@ class TileMap:
     def __init__(self,size):
         self.grid = {}
         self.size = size
+        self.tileSize = Vector2(43,18)
         for x in range(self.size): 
             for y in range(self.size): 
                 self.grid[(x, y)] = Tiles.GRASS
         self.image = Texture2D("assets/images/tiles/tile.png")
 
-    def draw(self,renderer:Renderer):
-        positions = {}
-        for x in range(10):
-            xPos = x*71
-            yOffset = x%2 *12
-            for y in range(10):
-                yPos = y*24
-                if yPos + yOffset in positions:
-                    positions[yPos + yOffset].append(xPos)
+    def getVisibleTiles(self,renderer:Renderer) -> list:
+        topLeft = renderer.getScreenToWorld((0,0))
+        bottomRight = renderer.getScreenToWorld((renderer.width,renderer.height))
+
+        xRange = math.ceil((bottomRight.x - topLeft.x) / self.tileSize.x+2) +1 # the +2 is to account for the pixel overlap when layering
+        yRange = math.ceil((bottomRight.y - topLeft.y) /  self.tileSize.y) +1
+        
+        startPos = (topLeft / self.tileSize).floor() - (1,1)
+        positionsDict = {}
+        for x in range(startPos.x, startPos.x+xRange):
+            xPos = x*self.tileSize.x
+            yOffset = x%2 * (self.tileSize.y/2)
+            for y in range(startPos.y, startPos.y+yRange):
+                yPos = y*self.tileSize.y
+                if yPos + yOffset in positionsDict:
+                    positionsDict[yPos + yOffset].append(xPos)
                 else:
-                    positions[yPos + yOffset] = [xPos]
+                    positionsDict[yPos + yOffset] = [xPos]
 
-        yPositions = sorted(positions.keys())
+        yPositions = sorted(positionsDict.keys())
 
+
+        positionsList = []
         for y in yPositions:
-            for x in positions[y]:
-                renderer.drawTexture(self.image,(x,y))
+            for x in positionsDict[y]:
+                positionsList.append(Vector2(x,y))
+
+
+        return positionsList
+
+        
+
+    def draw(self,renderer:Renderer):
+        for position in self.getVisibleTiles(renderer):
+            renderer.drawTexture(self.image,position)
+
 
 
         #18 pix down

@@ -65,4 +65,5 @@ class Player:
 
     def draw(self, renderer:Renderer):
         #renderer.drawRectanglePro(self.position, (self.width,self.height),(self.width/2,self.height/2),0,(255,255,255,255))
-        renderer.drawTexturePro(self.images.getCurrentFrame(self.moveState), self.position, (self.width, self.height))
+        renderer.drawTexturePro(self.images.getCurrentFrame(self.moveState), self.position, (self.width, self.height),origin=(self.width/2,self.height/2))
+        self.collider.draw(renderer)

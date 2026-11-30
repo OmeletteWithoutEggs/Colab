@@ -38,6 +38,16 @@ class Renderer:
 
         self._loadTargetWindow()
 
+
+    def getScreenToWorld(self,screenPosition):
+        
+        screenPosition = Vector2(screenPosition) *self.SCALE
+        position = raylib.get_screen_to_world2d((screenPosition[0],screenPosition[1]),self.camera)
+        return Vector2(position.x,position.y)
+
+    def setCameraPosition(self,position):
+        self.camera.target = tuple(position)
+
     def getCamera(self):
         return self.camera
 
