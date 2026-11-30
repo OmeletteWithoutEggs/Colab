@@ -20,14 +20,14 @@ class Program:
         self.state = GameStates.PAUSED
         self.debugMode = debugMode
 
-        self.renderer = Renderer(700,800,"Program",SCALE=0.25)
+        self.renderer = Renderer(700,800,"Program",SCALE=1)
         self.renderer.loadFont("assets\\fonts\\firjar\\Firjar-Bold.ttf")
         self.camera = self.renderer.camera
 
         self.scene = Scene((self.renderer.width,self.renderer.height))
-        self.scene.addEnemy(Enemy((150,150),(32,32),200))
+        self.scene.addEnemy(Enemy((150,150),(128,128),800))
 
-        self.player = Player((-200,-200),(32,32))
+        self.player = Player((-200,-200),(128,128))
         self.texture = Texture2D("assets/images/test/mountain.jpg")
 
     def start(self):

@@ -2,7 +2,10 @@ import raylibpy as raylib
 from raylibpy import Color
 from source.vectors import Vector2
 from dataclasses import dataclass
-from contextlib import contextmanager
+import math
+
+def snap(value: float) -> int:
+    return int(value + 0.5) if value >= 0 else int(value - 0.5)
 
 @dataclass(init=True)
 class Texture2D:
@@ -34,19 +37,19 @@ class Renderer:
         raylib.init_window(self.width,self.height,b"Program")
         raylib.set_target_fps(200)
 
-        self.camera = raylib.Camera2D(((self.width/2)*self.SCALE,(self.height/2)*self.SCALE),raylib.Vector2(0,0),0,1)
+        self.camera = raylib.Camera2D(((self.width//2)*self.SCALE,(self.height//2)*self.SCALE),raylib.Vector2(0,0),0,1)
 
         self._loadTargetWindow()
 
 
     def getScreenToWorld(self,screenPosition):
         
-        screenPosition = Vector2(screenPosition) *self.SCALE
+        screenPosition = Vector2(screenPosition) * self.SCALE
         position = raylib.get_screen_to_world2d((screenPosition[0],screenPosition[1]),self.camera)
         return Vector2(position.x,position.y)
 
     def setCameraPosition(self,position):
-        self.camera.target = tuple(position)
+        self.camera.target = position.xy
 
     def getCamera(self):
         return self.camera
@@ -81,7 +84,6 @@ class Renderer:
         raylib.end_mode2d()
         raylib.end_texture_mode()
 
-        raylib.begin_drawing()
         raylib.clear_background(Color(0,0,0,255))
         raylib.draw_texture_pro(self.targetWindow.texture, self.sourceRect, self.destRect, raylib.Vector2(0,0), 0, Color(255,255,255,255))
 

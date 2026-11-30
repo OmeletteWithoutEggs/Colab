@@ -50,7 +50,7 @@ class Enemy:
         self.velocity = Vector2(0,0)
         self.timer += deltaTime
         if self.timer > self.shootSpeed:
-            scene.addBullet(Bullet(self.collider.center, (3,3), 500, player.collider.center))
+            scene.addBullet(Bullet(self.collider.center, (12,12), 500, player.collider.center))
             self.timer = 0
 
     def draw(self, renderer:Renderer):

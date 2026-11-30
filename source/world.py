@@ -54,7 +54,7 @@ class TileMap:
     def __init__(self,size):
         self.grid = {}
         self.size = size
-        self.tileSize = Vector2(71,24)
+        self.tileSize = Vector2(71*4,24*4)
         for x in range(self.size): 
             for y in range(self.size): 
                 self.grid[(x, y)] = Tiles.GRASS
@@ -64,8 +64,8 @@ class TileMap:
         topLeft = renderer.getScreenToWorld((0,0))
         bottomRight = renderer.getScreenToWorld((renderer.width,renderer.height))
 
-        xRange = math.ceil((bottomRight.x - topLeft.x) / (self.tileSize.x-2)) +2 # the -2 is to account for the pixel overlap when layering
-        yRange = math.ceil((bottomRight.y - topLeft.y) / (self.tileSize.y-2)) +1
+        xRange = math.ceil((bottomRight.x - topLeft.x) / (self.tileSize.x)) +2
+        yRange = math.ceil((bottomRight.y - topLeft.y) / (self.tileSize.y)) +2
         
         startPos = (topLeft / self.tileSize).floor() - (1,1)
         positionsDict = {}
@@ -87,14 +87,13 @@ class TileMap:
             for x in positionsDict[y]:
                 positionsList.append(Vector2(x,y))
 
-
         return positionsList
 
         
 
     def draw(self,renderer:Renderer):
         for position in self.getVisibleTiles(renderer):
-            renderer.drawTexture(self.image,position)
+            renderer.drawTexturePro(self.image,position,self.image.size*4)
 
 
 
