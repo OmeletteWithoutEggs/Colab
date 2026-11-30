@@ -24,7 +24,7 @@ class Player:
         self.position = Vector2(position)
         self.velocity = Vector2(0,0)
         self.width , self.height = size
-        self.collider = AxisAlignedCollider(self.position,(self.width,self.height),(self.width/2,self.height/2))
+        self.collider = AxisAlignedCollider(self.position,(self.width,self.height))
         self.moveSpeed = 300
         self.images = Animations("assets/images/player", 6, PlayerMoveStates)
         self.moveState = "IDLE"

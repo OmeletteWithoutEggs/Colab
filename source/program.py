@@ -57,8 +57,8 @@ class Program:
         self.deltaTime = raylib.get_frame_time()
         self.player.handleInput()
         self.player.updatePhysics(self.deltaTime)
-        self.scene.enemies[0].move(self.player)
-        self.scene.enemies[0].update(self.deltaTime)
+        self.scene.updateEnemies(self.deltaTime, self.player)
+        self.scene.updateBullets(self.deltaTime)
 
     def renderDebug(self):
         raylib.draw_fps(10,10)
@@ -69,7 +69,8 @@ class Program:
 
             # self.renderer.drawTexturePro(self.texture,(position.x,position.y),self.texture.size,rotation=-90,origin=(self.texture.size/2))
             self.player.draw(self.renderer)
-            self.scene.enemies[0].draw(self.renderer)
+            self.scene.drawEnemies(self.renderer)
+            self.scene.drawBullets(self.renderer)
 
 
             if self.debugMode:

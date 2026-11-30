@@ -23,11 +23,23 @@ class Scene:
                 colliders.append(bullet.collider())
         return colliders
 
-    def addEnemy(self,enemy):
+    def addEnemy(self,enemy:Enemy):
         self.enemies.append(enemy)
 
-    def addBullet(self,bullet):
+    def addBullet(self,bullet:Bullet):
         self.bullets.append(bullet)
+
+    def updateEnemies(self, deltaTime, player):
+        for enemy in self.enemies: enemy.update(deltaTime, player, self)
+
+    def updateBullets(self, deltaTime):
+        for bullet in self.bullets: bullet.update(deltaTime)
+
+    def drawEnemies(self, renderer:Renderer):
+        for enemy in self.enemies: enemy.draw(renderer)
+
+    def drawBullets(self, renderer:Renderer):
+        for bullet in self.bullets: bullet.draw(renderer)
 
 class TileMap:
     def __init__(self):

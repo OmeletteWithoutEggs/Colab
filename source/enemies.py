@@ -4,19 +4,24 @@ from source.rendering import Renderer
 from source.animations import Animations
 from source.collisions import AxisAlignedCollider
 import enum
+import time
 
 
 
 class Bullet:
-    def __init__(self,position,size,speed):
+    def __init__(self,position,size,speed,targetPosition):
         self.position = Vector2(position)
-        self.targetPosition = Vector2(0,0)
+        self.targetPosition = targetPosition
         self.speed = speed
         self.width , self.height = size
         self.collider = AxisAlignedCollider(self.position,(self.width,self.height),(self.width/2,self.height/2))
+        self.movingBy = (self.targetPosition - self.position).normalised() * self.speed
 
     def update(self,deltaTime):
-        self.position += (self.targetPosition - self.position).normalised() * self.speed * deltaTime
+        self.position += self.movingBy * deltaTime
+
+    def draw(self, renderer:Renderer):
+        renderer.drawRectangle(self.position, (self.width, self.height), (255,0,0,255))
 
 class EnemyStates(enum.Enum):
     IDLE = enum.auto()
@@ -33,13 +38,20 @@ class Enemy:
         self.position = Vector2(position)
         self.velocity = Vector2(0,0)
         self.moveSpeed = speed
+        self.shootSpeed = 4
         self.width , self.height = size
-        self.collider = AxisAlignedCollider(self.position,(self.width,self.height),(self.width/2,self.height/2))
+        self.collider = AxisAlignedCollider(self.position,(self.width,self.height))
         self.images = Animations("assets/images/enemy", 6)
+        self.timer = 0
 
-    def update(self,deltaTime):
+    def update(self,deltaTime,player:Player,scene):
+        self.move(player)
         self.position += self.velocity * deltaTime
         self.velocity = Vector2(0,0)
+        self.timer += deltaTime
+        if self.timer > self.shootSpeed:
+            scene.addBullet(Bullet(self.collider.center, (3,3), 500, player.collider.center))
+            self.timer = 0
 
     def draw(self, renderer:Renderer):
         renderer.drawTexturePro(self.images.getCurrentFrame(), self.position, (self.width, self.height))
