@@ -167,3 +167,10 @@ class Renderer:
             tint = Color(*tint)
 
         raylib.draw_texture_pro(texture.texture,(0,0,texture.width,texture.height),(position[0],position[1],destinationSize[0],destinationSize[1]),(origin[0],origin[1]),rotation,tint)
+
+    
+    def drawTexture(self,texture:Texture2D,position:tuple[float,float] | Vector2 | list[float,float], tint=(255,255,255,255)):
+        if not isinstance(tint,type(Color)):
+            tint = Color(*tint)
+
+        raylib.draw_texture(texture.texture,position[0],position[1],tint)

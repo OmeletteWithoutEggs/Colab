@@ -69,6 +69,7 @@ class Program:
             position = raylib.get_screen_to_world2d(raylib.get_mouse_position(),self.camera)
 
             # self.renderer.drawTexturePro(self.texture,(position.x,position.y),self.texture.size,rotation=-90,origin=(self.texture.size/2))
+            self.scene.tilemap.draw(self.renderer)
             self.player.draw(self.renderer)
             self.scene.enemies[0].draw(self.renderer)
 

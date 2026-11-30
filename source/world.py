@@ -2,12 +2,15 @@ from source.enemies import Bullet,Enemy
 from source.vectors import Vector2
 from source.collisions import AxisAlignedCollider
 from source.rendering import Renderer, Texture2D
+import enum
+
 
 class Scene:
     def __init__(self,size):
         self.bullets : list[Bullet] = []
         self.enemies : list[Enemy] = []
         self.bounds = Vector2(size)
+        self.tilemap = TileMap(20)
 
     def getEnemyColliders(self) -> list[AxisAlignedCollider]:
         colliders  = []
@@ -29,16 +32,38 @@ class Scene:
     def addBullet(self,bullet):
         self.bullets.append(bullet)
 
+
+class Tiles(enum.Enum):
+    EMPTY = enum.auto()
+    GRASS = enum.auto()
+
 class TileMap:
-    def __init__(self):
+    def __init__(self,size):
         self.grid = {}
-        self.size = 20
-        for x in range(self.size):
-            for y in range(self.size): self.grid[(x, y)] = 1
+        self.size = size
+        for x in range(self.size): 
+            for y in range(self.size): 
+                self.grid[(x, y)] = Tiles.GRASS
         self.image = Texture2D("assets/images/tiles/tile.png")
 
-    def render(self):
-        pass
-    #alex over here pls
+    def draw(self,renderer:Renderer):
+        positions = {}
+        for x in range(10):
+            xPos = x*43
+            yOffset = x%2 *9
+            for y in range(10):
+                yPos = y*18
+                if yPos + yOffset in positions:
+                    positions[yPos + yOffset].append(xPos)
+                else:
+                    positions[yPos + yOffset] = [xPos]
 
-    
+        yPositions = sorted(positions.keys())
+
+        for y in yPositions:
+            for x in positions[y]:
+                renderer.drawTexture(self.image,(x,y))
+
+
+        #18 pix down
+        #11 down 43 across
