@@ -48,6 +48,11 @@ class Renderer:
     def setCameraPosition(self,position):
         self.camera.target = tuple(position)
 
+    def setCameraPositionLerp(self,position:Vector2):
+        x = self.camera.target.x + ((position.x - self.camera.target.x) / 30)
+        y = self.camera.target.y + ((position.y - self.camera.target.y) / 30)
+        self.camera.target = (x, y)
+
     def getCamera(self):
         return self.camera
 
