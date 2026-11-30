@@ -1,4 +1,4 @@
-from source.rendering import Renderer, Texture2D
+from source.rendering import Texture2D
 import time
 import os
 
