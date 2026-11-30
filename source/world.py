@@ -49,10 +49,10 @@ class TileMap:
     def draw(self,renderer:Renderer):
         positions = {}
         for x in range(10):
-            xPos = x*43
-            yOffset = x%2 *9
+            xPos = x*71
+            yOffset = x%2 *12
             for y in range(10):
-                yPos = y*18
+                yPos = y*24
                 if yPos + yOffset in positions:
                     positions[yPos + yOffset].append(xPos)
                 else:
