@@ -66,7 +66,7 @@ class Program:
 
     def render(self):
         with self.renderer:
-            self.renderer.setCameraPosition(self.player.position)
+            self.renderer.setCameraPositionLerp(self.player.position)
 
             # self.renderer.drawTexturePro(self.texture,(position.x,position.y),self.texture.size,rotation=-90,origin=(self.texture.size/2))
             self.scene.tilemap.draw(self.renderer)
