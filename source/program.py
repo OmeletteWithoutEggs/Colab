@@ -61,6 +61,7 @@ class Program:
         self.scene.updateBullets(self.deltaTime)
 
     def renderDebug(self):
+        return
         raylib.draw_fps(10,10)
 
     def render(self):
