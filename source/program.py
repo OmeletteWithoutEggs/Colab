@@ -17,7 +17,7 @@ class GameStates(enum.Enum):
 class Program:
 
     def __init__(self,debugMode):
-        self.state = GameStates.PAUSED
+        self.state = GameStates.RUNNING
         self.debugMode = debugMode
 
         self.renderer = Renderer(700,800,"Program",SCALE=1)
@@ -47,7 +47,6 @@ class Program:
                 case GameStates.RUNNING:
                     self.tick()
                 case GameStates.PAUSED:
-                    
                     self.start()
 
             self.render()
@@ -66,7 +65,7 @@ class Program:
 
     def render(self):
         with self.renderer:
-            self.renderer.setCameraPositionLerp(self.player.position)
+            self.renderer.setCameraPositionLerp(self.player.position,self.deltaTime)
 
             # self.renderer.drawTexturePro(self.texture,(position.x,position.y),self.texture.size,rotation=-90,origin=(self.texture.size/2))
             self.scene.tilemap.draw(self.renderer)

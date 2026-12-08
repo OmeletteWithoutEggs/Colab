@@ -38,9 +38,9 @@ class Enemy:
         self.position = Vector2(position)
         self.velocity = Vector2(0,0)
         self.moveSpeed = speed
-        self.shootSpeed = 4
+        self.shootSpeed = 0.01
         self.width , self.height = size
-        self.collider = AxisAlignedCollider(self.position,(self.width,self.height))
+        self.collider = AxisAlignedCollider(self.position,(self.width,self.height),offset=(self.width/2,self.height/2))
         self.images = Animations("assets/images/enemy", 6)
         self.timer = 0
 
@@ -54,7 +54,8 @@ class Enemy:
             self.timer = 0
 
     def draw(self, renderer:Renderer):
-        renderer.drawTexturePro(self.images.getCurrentFrame(), self.position, (self.width, self.height))
+        renderer.drawTexturePro(self.images.getCurrentFrame(), self.position, (self.width, self.height),origin=(self.width/2,self.height/2))
+        self.collider.draw(renderer)
 
     def move(self, player:Player):
         playerToSelf = self.position - player.position
