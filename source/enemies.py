@@ -38,7 +38,7 @@ class Enemy:
         self.position = Vector2(position)
         self.velocity = Vector2(0,0)
         self.moveSpeed = speed
-        self.shootSpeed = 0.01
+        self.shootSpeed = 4
         self.width , self.height = size
         self.collider = AxisAlignedCollider(self.position,(self.width,self.height),offset=(self.width/2,self.height/2))
         self.images = Animations("assets/images/enemy", 6)
