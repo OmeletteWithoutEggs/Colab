@@ -83,7 +83,7 @@ class Renderer:
             self.width = raylib.get_screen_width()
             self.height = raylib.get_screen_height()
 
-            self.camera.offset = raylib.Vector2((self.width/2)*self.SCALE,(self.height/2)*self.SCALE)
+            self.camera.center = Vector2((self.width/2)*self.SCALE,(self.height/2)*self.SCALE)
 
             raylib.unload_render_texture(self.targetWindow)
             self._loadTargetWindow()
