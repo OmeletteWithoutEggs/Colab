@@ -65,7 +65,7 @@ class Player:
         if up and left:
             self.moveState = "UPLEFT"
         if down and right:
-            self.moveState = "DONWRIGHT"
+            self.moveState = "DOWNRIGHT"
         if down and left:
             self.moveState = "DOWNLEFT"
 
