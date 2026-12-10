@@ -16,7 +16,7 @@ class PlayerStates(enum.Enum):
 #     DOWN = enum.auto()
 #     IDLE = enum.auto()
 
-PlayerMoveStates = ["UP", "DOWN", "LEFT", "RIGHT", "IDLE"]
+PlayerMoveStates = ["UP", "DOWN", "LEFT", "RIGHT", "IDLE", "UPRIGHT", "UPLEFT", "DOWNLEFT", "DOWNRIGHT"]
 
 
 class Player:
@@ -43,18 +43,31 @@ class Player:
     def handleInput(self):
         movement = Vector2(0,0)
         self.moveState ="IDLE"
-        if raylib.is_key_down(raylib.KeyboardKey.KEY_W):
+        up = raylib.is_key_down(raylib.KeyboardKey.KEY_W)
+        down = raylib.is_key_down(raylib.KeyboardKey.KEY_S)
+        left = raylib.is_key_down(raylib.KeyboardKey.KEY_A)
+        right = raylib.is_key_down(raylib.KeyboardKey.KEY_D)
+        if up:
             movement.y -= 1
             self.moveState = "UP"
-        if raylib.is_key_down(raylib.KeyboardKey.KEY_S):
+        if down:
             movement.y += 1
             self.moveState = "DOWN"
-        if raylib.is_key_down(raylib.KeyboardKey.KEY_A):
+        if left:
             movement.x -= 1
             self.moveState = "LEFT"
-        if raylib.is_key_down(raylib.KeyboardKey.KEY_D):
+        if right:
             movement.x += 1
             self.moveState = "RIGHT"
+
+        if up and right:
+            self.moveState = "UPRIGHT"
+        if up and left:
+            self.moveState = "UPLEFT"
+        if down and right:
+            self.moveState = "DONWRIGHT"
+        if down and left:
+            self.moveState = "DOWNLEFT"
 
         self.velocity += movement.normalised() * self.moveSpeed
 
