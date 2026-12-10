@@ -54,7 +54,7 @@ class TileMap:
     def __init__(self,size):
         self.grid = {}
         self.size = size
-        self.tileSize = Vector2(71*4,24*4)
+        self.tileSize = Vector2(71,24)
         for x in range(self.size): 
             for y in range(self.size): 
                 self.grid[(x, y)] = Tiles.GRASS
@@ -93,7 +93,7 @@ class TileMap:
 
     def draw(self,renderer:Renderer):
         for position in self.getVisibleTiles(renderer):
-            renderer.drawTexturePro(self.image,position,self.image.size*4)
+            renderer.drawTexturePro(self.image,position,self.image.size)
 
 
 
