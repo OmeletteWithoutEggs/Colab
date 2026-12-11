@@ -26,6 +26,18 @@ class Texture2D:
     def size(self):
         return Vector2(self.width,self.height)
 
+
+class Camera2D:
+    def __init__(self,center,target):
+        self.center = Vector2(center)
+        self.target = Vector2(target)
+
+    def lerp(self,position:Vector2,deltaTime,lerpStrength = 3):
+        self.target += (position - self.target) * lerpStrength * deltaTime
+
+    def setPosition(self,position:Vector2):
+        self.camera.target = position.copy()
+
 class Renderer:
     def __init__(self,width,height,title,SCALE = 0.5):
         self.SCALE = SCALE
@@ -37,7 +49,7 @@ class Renderer:
         raylib.init_window(self.width,self.height,b"Program")
         raylib.set_target_fps(200)
 
-        self.camera = raylib.Camera2D(((self.width//2)*self.SCALE,(self.height//2)*self.SCALE),raylib.Vector2(0,0),0,1)
+        self.camera = Camera2D(((self.width//2)*self.SCALE,(self.height//2)*self.SCALE),Vector2(0,0))    #raylib.Camera2D(((self.width//2)*self.SCALE,(self.height//2)*self.SCALE),raylib.Vector2(0,0),0,1)
 
         self._loadTargetWindow()
 
@@ -45,16 +57,16 @@ class Renderer:
     def getScreenToWorld(self,screenPosition):
         
         screenPosition = Vector2(screenPosition) * self.SCALE
-        position = raylib.get_screen_to_world2d((screenPosition[0],screenPosition[1]),self.camera)
+        position =raylib.vector2_transform( raylib.Vector2(*screenPosition),raylib.matrix_invert(raylib.rl_get_matrix_transform()))
         return Vector2(position.x,position.y)
 
     def setCameraPosition(self,position):
-        self.camera.target = position.xy
+        self.camera.target = position.copy()
 
     def setCameraPositionLerp(self,position:Vector2,deltaTime,lerpStrength = 3):
         x = self.camera.target.x + (position.x - self.camera.target.x)* lerpStrength * deltaTime
         y = self.camera.target.y + (position.y - self.camera.target.y)* lerpStrength * deltaTime
-        self.camera.target = (x, y)
+        self.camera.target = Vector2(x, y)
 
     def getCamera(self):
         return self.camera
@@ -71,7 +83,7 @@ class Renderer:
             self.width = raylib.get_screen_width()
             self.height = raylib.get_screen_height()
 
-            self.camera.offset = raylib.Vector2((self.width/2)*self.SCALE,(self.height/2)*self.SCALE)
+            self.camera.center = Vector2((self.width/2)*self.SCALE,(self.height/2)*self.SCALE)
 
             raylib.unload_render_texture(self.targetWindow)
             self._loadTargetWindow()
@@ -83,10 +95,12 @@ class Renderer:
         raylib.begin_drawing()
         raylib.begin_texture_mode(self.targetWindow)
         raylib.clear_background(Color(32, 32, 32, 255))
-        raylib.begin_mode2d(self.camera)
+        raylib.rl_push_matrix()
+        raylib.rl_load_identity()
+        raylib.rl_translatef(*(-(self.camera.target-self.camera.center).floor()),0)
 
     def endDrawing(self):
-        raylib.end_mode2d()
+        raylib.rl_pop_matrix()
         raylib.end_texture_mode()
 
         raylib.clear_background(Color(0,0,0,255))
@@ -105,7 +119,7 @@ class Renderer:
 
     def __del__(self):
         print("closing window")
-        #raylib.unload_render_texture(self.targetWindow)
+        raylib.unload_render_texture(self.targetWindow)
         raylib.close_window()
 
     def drawRectanglePro(self,position,size,origin,rotation,colour):
